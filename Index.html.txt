@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Something For You 🎟️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Stage lights background */
+.lights {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,200,0,0.2) 0%, transparent 40%),
+                radial-gradient(circle, rgba(255,0,100,0.15) 0%, transparent 40%),
+                radial-gradient(circle, rgba(0,150,255,0.15) 0%, transparent 40%);
+    animation: moveLights 6s infinite linear;
+    z-index: -1;
+}
+
+@keyframes moveLights {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-10%,10%); }
+    100% { transform: translate(0,0); }
+}
+
+/* Card */
+.card {
+    display: none;
+    padding: 30px;
+    max-width: 600px;
+    margin: 80px auto;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yes { background: #00c853; color: white; }
+.no { background: #d50000; color: white; }
+
+/* Envelope */
+.envelope {
+    background: gold;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Hidden */
+.hidden { display: none; }
+
+/* Ticket */
+.ticket {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: left;
+}
+
+/* Seat selection */
+.seat {
+    display: inline-block;
+    background: #333;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.seat:hover {
+    background: gold;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights"></div>
+
+<!-- INTRO -->
+<div id="intro" class="card" style="display:block;">
+    <h1>Hey 👀</h1>
+    <p>I made something for us… are you ready?</p>
+
+    <button class="yes" onclick="start()">Yes 😏</button>
+    <button class="no" onclick="fakeNo()">No 😌</button>
+
+    <p id="noMsg"></p>
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelopePage" class="card">
+    <h2>One more step...</h2>
+    <div class="envelope" onclick="openEnvelope()">
+        📩 Open your surprise ticket
+    </div>
+</div>
+
+<!-- TICKET -->
+<div id="ticketPage" class="card">
+
+    <h1>🎉 LUKE COMBS 🤠</h1>
+
+    <div class="ticket">
+        <p><b>🎟️ Event:</b> Luke Combs Concert</p>
+        <p><b>📅 Date:</b> (add date)</p>
+        <p><b>📍 Venue:</b> (add venue)</p>
+    </div>
+
+    <h3>🎫 Pick our seats (fake but fun)</h3>
+    <div>
+        <div class="seat" onclick="selectSeat(this)">A1</div>
+        <div class="seat" onclick="selectSeat(this)">A2</div>
+        <div class="seat" onclick="selectSeat(this)">B1</div>
+        <div class="seat" onclick="selectSeat(this)">B2</div>
+        <div class="seat" onclick="selectSeat(this)">VIP 😏</div>
+    </div>
+
+    <button class="yes" onclick="finalReveal()">Confirm Seats</button>
+</div>
+
+<!-- FINAL REVEAL -->
+<div id="finalPage" class="card">
+
+    <h1>💌 It’s a date.</h1>
+
+    <p>I didn’t just get tickets…</p>
+    <p>I planned a night with you 🤍</p>
+
+    <h2>We’re going to see Luke Combs 🎸</h2>
+
+    <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d"
+         style="width:100%; border-radius:15px; margin-top:10px;">
+
+    <h3>🎶 Set the mood</h3>
+    <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/artist/718COspgdWOnwOFpJHRZHS"
+        width="100%" height="152"></iframe>
+
+    <p style="margin-top:15px;">Can’t wait for this night with you 🎤✨</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("envelopePage").style.display = "block";
+}
+
+function fakeNo() {
+    document.getElementById("noMsg").innerHTML = "Too late 😌 I already planned it.";
+}
+
+function openEnvelope() {
+    document.getElementById("envelopePage").style.display = "none";
+    document.getElementById("ticketPage").style.display = "block";
+
+    confetti({ particleCount: 150, spread: 90 });
+}
+
+function selectSeat(el) {
+    document.querySelectorAll('.seat').forEach(s => s.style.background = '#333');
+    el.style.background = 'gold';
+    el.style.color = 'black';
+}
+
+function finalReveal() {
+    document.getElementById("ticketPage").style.display = "none";
+    document.getElementById("finalPage").style.display = "block";
+
+    confetti({ particleCount: 300, spread: 120, origin: { y: 0.6 } });
+}
+
+</script>
+
+</body>
+</html>
